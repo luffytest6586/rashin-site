@@ -1,20 +1,137 @@
-<!doctype html>
-<html lang="fa" dir="rtl"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080707"><title>قلمرو راشین</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head><body>
-<div class="noise"></div><header><a class="logo" href="#">R<span>.</span></a><span>قلمرو راشین / دنیای تاریک من</span><span class="status">پرونده‌ی محرمانه</span></header>
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>قلمرو راشین</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain"></div>
+
+<header class="topbar">
+  <a class="brand" href="#">RASHIN <span>REALM</span></a>
+  <span class="status"><i></i> قلمرو فعال است</span>
+</header>
+
 <main>
-<section class="hero" id="home"><div class="hero-copy"><small>قلمرویی بیرون از زمان</small><h1>به دنیای خودت<br><em>خوش اومدی، راشین</em></h1><p>این عمارت در سکوت نفس می‌کشد. دو در پیش روی توست؛ هرکدام را باز کنی، داستانی تازه آغاز می‌شود.</p><a class="cta" href="#doors">ورود به عمارت　←</a></div><div class="watermark">RASHIN<br><small>THE DARK DOMAIN</small></div></section>
-<section class="doors section" id="doors"><small>دو در · یک قلمرو</small><h2>کجا می‌خوای <em>بری؟</em></h2><p class="muted">این دنیای خودته، راشین. هرکدوم از اتاق‌ها رو دوست داشتی باز کن.</p>
-<div class="door-grid"><button class="door dungeon" data-open="dungeon"><span>01 / THE DUNGEON</span><b>سیاه‌چال</b><small>ثبت و مدیریت پرونده‌های داستانی</small><i>باز کردن در ←</i></button>
-<button class="door chamber" data-open="chamber"><span>02 / THE CHAMBER</span><b>اتاق شکنجه</b><small>ورود به سناریوهای وحشت خیالی</small><i>باز کردن در ←</i></button></div></section>
-<section class="workspace" id="dungeon" hidden><button class="back" data-back>→ بازگشت به عمارت</button><small>بخش اول · بایگانی عمارت</small><h2>سیاه‌چال <em>سایه‌ها</em></h2><p class="muted">نام شخصیت‌های خیالی را ثبت کن و فهرست پرونده‌ها را مدیریت کن.</p>
-<div class="panel"><label for="victimName">اسم قربانی رو بگو</label><div class="add"><input id="victimName" maxlength="40" placeholder="اسم قربانی را وارد کن"><button id="addVictim">ثبت قربانی</button></div>
-<div class="list-head"><b>لیست قربانی‌ها</b><span id="count">۰ پرونده</span></div><div id="victimList"></div><p class="hint">نام‌ها فقط در مرورگر همین دستگاه ذخیره می‌شوند. فقط از نام شخصیت‌های خیالی استفاده کن.</p></div></section>
-<section class="workspace" id="chamber" hidden><button class="back" data-back>→ بازگشت به عمارت</button><small>بخش دوم · روایت تعاملی</small><h2>اتاق <em>شکنجه</em></h2><p class="muted">یک شخصیت خیالی را انتخاب کن و وارد فضای یک داستان ترسناک شو.</p>
-<div class="panel"><label for="targetSelect">انتخاب از لیست قربانی‌ها</label><select id="targetSelect"><option value="">ابتدا یک نام در سیاه‌چال ثبت کن</option></select>
-<label class="second" for="scenarioSelect">انتخاب سناریوی وحشت</label><select id="scenarioSelect"><option>راهروی بی‌پایان</option><option>اتاق قفل‌شده</option><option>آینه‌ی خاموش</option><option>صدای پشت دیوار</option></select>
-<button id="startStory" class="wide">شروع داستان</button><div id="storyOutput" class="story"><strong>R</strong><p>پرونده‌ای انتخاب نشده است.</p></div><p class="hint">این بخش داستانی خیالی و غیرگرافیکی است؛ صحنه‌ی آسیب جسمی نمایش داده نمی‌شود.</p></div></section>
-</main><footer><span>قلمرو راشین</span><span>یک جهان داستانی و خصوصی</span></footer><script src="script.js"></script></body></html>
+  <section id="home" class="screen hero-screen">
+    <div class="hero-copy">
+      <p class="eyebrow">PRIVATE DARK REALM</p>
+      <h1>به دنیای خودت<br><em>خوش اومدی، راشین</em></h1>
+      <p class="intro">درها باز هستند؛ اما هر راهی به یک راز ختم می‌شود.</p>
+
+      <div class="door-grid">
+        <button class="door" data-go="dungeon">
+          <span class="door-number">01</span>
+          <b>سیاه‌چال</b>
+          <small>فهرست پرونده‌ها</small>
+          <span class="door-arrow">←</span>
+        </button>
+        <button class="door" data-go="chamber">
+          <span class="door-number">02</span>
+          <b>اتاق شکنجه</b>
+          <small>سناریوهای وحشت داستانی</small>
+          <span class="door-arrow">←</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="visual-frame">
+        <div class="visual-light"></div>
+        <span class="visual-label">NO WAY OUT</span>
+      </div>
+      <span class="vertical-note">THE PLACE WHERE SILENCE LIVES</span>
+    </div>
+  </section>
+
+  <section id="dungeon" class="screen inner-screen hidden">
+    <button class="back" data-go="home">← بازگشت</button>
+    <p class="eyebrow">01 / THE DUNGEON</p>
+    <h2>سیاه‌چال</h2>
+    <p class="section-intro">برای داستانت یک پرونده خیالی ثبت کن.</p>
+
+    <div class="panel">
+      <label for="victimInput">اسم قربانی رو بگو</label>
+      <div class="add-row">
+        <input id="victimInput" maxlength="32"
+          placeholder="اسم قربانی را وارد کن" autocomplete="off">
+        <button id="addVictim" class="primary">ثبت پرونده</button>
+      </div>
+
+      <div class="list-heading">
+        <span>لیست قربانی‌ها</span>
+        <span id="victimCount">۰ پرونده</span>
+      </div>
+
+      <ul id="victimList" class="victim-list"></ul>
+      <p id="emptyState" class="empty">هنوز پرونده‌ای ثبت نشده است.</p>
+    </div>
+  </section>
+
+  <section id="chamber" class="screen inner-screen hidden">
+    <button class="back" data-go="home">← بازگشت</button>
+    <p class="eyebrow">02 / THE CHAMBER</p>
+    <h2>اتاق شکنجه</h2>
+    <p class="section-intro">شخصیت خیالی و عناصر نمایشی داستان را انتخاب کن.</p>
+
+    <div class="panel">
+      <label for="victimSelect">انتخاب قربانی داستان</label>
+      <select id="victimSelect">
+        <option value="">ابتدا یک پرونده ثبت کن</option>
+      </select>
+
+      <div class="field-block">
+        <label>انتخاب وسیله نمایشی</label>
+        <p class="hint">این گزینه‌ها فقط عناصر نمایشی یک داستان خیالی هستند.</p>
+
+        <div class="choice-grid" id="toolChoices">
+          <button class="choice selected" data-value="چاقو">چاقو</button>
+          <button class="choice" data-value="تیغ">تیغ</button>
+          <button class="choice" data-value="اره برقی">اره برقی</button>
+          <button class="choice" data-value="اره دستی">اره دستی</button>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <label for="scenarioSelect">انتخاب نوع سناریو</label>
+        <select id="scenarioSelect">
+          <option value="locked">اتاق قفل‌شده</option>
+          <option value="corridor">راهروی بی‌پایان</option>
+          <option value="mirror">آینه خاموش</option>
+          <option value="wall">صدای پشت دیوار</option>
+        </select>
+      </div>
+
+      <button id="startStory" class="primary wide">شروع سناریو</button>
+    </div>
+
+    <article id="storyResult" class="story-result hidden" aria-live="polite">
+      <div class="story-top">
+        <span>CONFIDENTIAL STORY FILE</span>
+        <span id="storyCode">FILE / 001</span>
+      </div>
+      <p class="story-kicker">پرونده داستانی</p>
+      <h3 id="storyTitle"></h3>
+      <p id="storyText"></p>
+      <div class="story-meta">
+        <span id="storyCharacter"></span>
+        <span id="storyProp"></span>
+      </div>
+      <button id="closeStory" class="back">بستن پرونده</button>
+    </article>
+
+    <p class="safety-note">
+      تمام شخصیت‌ها و اتفاقات این بخش خیالی‌اند؛ نتیجه انتخاب‌ها فقط یک روایت ترس روان‌شناختی است.
+    </p>
+  </section>
+</main>
+
+<footer>RASHIN REALM <span>•</span> A FICTIONAL DARK EXPERIENCE</footer>
+<script src="script.js"></script>
+</body>
+</html>

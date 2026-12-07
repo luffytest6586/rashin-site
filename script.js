@@ -1,30 +1,206 @@
-(() => {
-const KEY="rashin_fictional_victims_v2", $=id=>document.getElementById(id);
-const fa=n=>String(n).replace(/\\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[+d]);
-let names=[];try{const x=JSON.parse(localStorage.getItem(KEY)||"[]");if(Array.isArray(x))names=x.filter(v=>typeof v==="string").slice(0,100)}catch(e){}
-function render(){
- const list=$("victimList");list.replaceChildren();$("count").textContent=fa(names.length)+" پرونده";
- if(!names.length){const e=document.createElement("div");e.className="empty";e.textContent="هنوز پرونده‌ای ثبت نشده است.";list.append(e)}
- names.forEach((name,i)=>{const row=document.createElement("div");row.className="victim";const text=document.createElement("span");text.textContent=name;const acts=document.createElement("div");acts.className="actions";
- const choose=document.createElement("button");choose.textContent="انتخاب در اتاق";choose.onclick=()=>{open("chamber");$("targetSelect").value=name};
- const del=document.createElement("button");del.className="delete";del.textContent="حذف";del.onclick=()=>{names.splice(i,1);save()};
- acts.append(choose,del);row.append(text,acts);list.append(row)});
- const sel=$("targetSelect"),old=sel.value;sel.replaceChildren();const ph=document.createElement("option");ph.value="";ph.textContent=names.length?"یک نام را انتخاب کن":"ابتدا یک نام در سیاه‌چال ثبت کن";sel.append(ph);
- names.forEach(n=>{const o=document.createElement("option");o.value=n;o.textContent=n;sel.append(o)});if(names.includes(old))sel.value=old;
+const KEY = "rashin_fictional_victims_v3";
+
+const $ = id => document.getElementById(id);
+
+let victims = [];
+let selectedTool = "چاقو";
+
+try {
+  victims = JSON.parse(localStorage.getItem(KEY) || "[]");
+} catch {
+  victims = [];
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(names))}catch(e){alert("ذخیره‌سازی مرورگر در دسترس نیست.")}render()}
-function open(id){$("doors").hidden=true;$("dungeon").hidden=id!=="dungeon";$("chamber").hidden=id!=="chamber";$(id).scrollIntoView({behavior:"smooth"})}
-document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>open(b.dataset.open));
-document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>{$("dungeon").hidden=true;$("chamber").hidden=true;$("doors").hidden=false;$("doors").scrollIntoView({behavior:"smooth"})});
-$("addVictim").onclick=()=>{const input=$("victimName"),n=input.value.trim();if(!n){input.focus();return}if(names.some(x=>x.toLowerCase()===n.toLowerCase())){alert("این نام قبلاً ثبت شده است.");return}if(names.length>=100){alert("فهرست به حداکثر ۱۰۰ پرونده رسیده است.");return}names.push(n);input.value="";save();input.focus()};
-$("victimName").onkeydown=e=>{if(e.key==="Enter")$("addVictim").click()};
-$("startStory").onclick=()=>{const name=$("targetSelect").value,scenario=$("scenarioSelect").value,out=$("storyOutput");out.replaceChildren();const mark=document.createElement("strong"),p=document.createElement("p");mark.textContent="R";
-const stories={
-"راهروی بی‌پایان":`پرونده‌ی «${name}» آغاز شد. در راهروی بی‌پایان، چراغ‌ها یکی‌یکی روشن می‌شوند؛ اما سایه‌ی پشت سر هرگز کوتاه‌تر نمی‌شود. روی دیوار، دری با نشان راشین پدیدار شده است. برای ادامه باید رمز روی قاب را پیدا کنی.`,
-"اتاق قفل‌شده":`«${name}» وارد اتاق قفل‌شده شد. صدای ساعت از پشت دیوار می‌آید، درحالی‌که هیچ ساعتی در اتاق نیست. یادداشتی روی میز می‌گوید: «کلید همیشه نزدیک‌ترین چیز به حقیقت است.»`,
-"آینه‌ی خاموش":`در پرونده‌ی «${name}»، آینه‌ی خاموش تصویری متفاوت نشان می‌دهد. انعکاس پیش از حرکت، سرش را برمی‌گرداند و به گوشه‌ای تاریک اشاره می‌کند. آنجا نشانی از راز بعدی عمارت است.`,
-"صدای پشت دیوار":`«${name}» سه ضربه از پشت دیوار می‌شنود. هر بار که پاسخ می‌دهد، صدا از نقطه‌ای دورتر برمی‌گردد. ناگهان زمزمه‌ای نام راشین را تکرار می‌کند و راه مخفی نمایان می‌شود.`
+
+function save() {
+  localStorage.setItem(KEY, JSON.stringify(victims));
+  render();
+}
+
+function render() {
+  $("victimList").innerHTML = "";
+
+  $("victimCount").textContent =
+    `${victims.length.toLocaleString("fa-IR")} پرونده`;
+
+  $("emptyState").classList.toggle(
+    "hidden",
+    victims.length > 0
+  );
+
+  victims.forEach((name, index) => {
+    const li = document.createElement("li");
+    const label = document.createElement("span");
+    const del = document.createElement("button");
+
+    label.textContent = name;
+    del.className = "remove";
+    del.textContent = "حذف";
+
+    del.addEventListener("click", () => {
+      victims.splice(index, 1);
+      save();
+    });
+
+    li.append(label, del);
+    $("victimList").append(li);
+  });
+
+  const select = $("victimSelect");
+  const previous = select.value;
+
+  select.innerHTML = "";
+
+  if (!victims.length) {
+    const opt = document.createElement("option");
+    opt.value = "";
+    opt.textContent = "ابتدا یک پرونده ثبت کن";
+    select.append(opt);
+  } else {
+    victims.forEach(name => {
+      const opt = document.createElement("option");
+      opt.value = name;
+      opt.textContent = name;
+      select.append(opt);
+    });
+
+    if (victims.includes(previous)) {
+      select.value = previous;
+    }
+  }
+}
+
+// ثبت پرونده
+$("addVictim").addEventListener("click", () => {
+  const value = $("victimInput").value.trim();
+
+  if (!value) {
+    $("victimInput").focus();
+    return;
+  }
+
+  if (victims.some(v => v === value)) {
+    alert("این اسم قبلاً ثبت شده است.");
+    return;
+  }
+
+  victims.push(value);
+  $("victimInput").value = "";
+  save();
+});
+
+$("victimInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") {
+    $("addVictim").click();
+  }
+});
+
+// جابه‌جایی بین بخش‌ها
+document.querySelectorAll("[data-go]").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".screen").forEach(screen => {
+      screen.classList.add("hidden");
+    });
+
+    $(button.dataset.go).classList.remove("hidden");
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
+});
+
+// انتخاب وسیله نمایشی
+document.querySelectorAll(".choice").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".choice").forEach(item => {
+      item.classList.remove("selected");
+    });
+
+    button.classList.add("selected");
+    selectedTool = button.dataset.value;
+  });
+});
+
+// سناریوهای داستانی
+const stories = {
+  locked: {
+    title: "اتاقی که قفل نمی‌شود",
+    text: name =>
+      `چراغ سقف یک‌بار خاموش و روشن می‌شود.
+      ${name} صدای چرخیدن کلید را از پشت در می‌شنود؛
+      اما دستگیره از سمت داخل هم آرام پایین می‌رود.
+      روی دیوار جمله‌ای تازه ظاهر شده:
+      «تو تنها کسی نیستی که اینجاست.»`
+  },
+
+  corridor: {
+    title: "راهروی بی‌پایان",
+    text: name =>
+      `${name} از کنار چراغ‌های کم‌نور عبور می‌کند.
+      هر بار که به انتهای راهرو می‌رسد،
+      همان در قدیمی روبه‌رویش پدیدار می‌شود.
+      صدایی آرام از بلندگو می‌گوید:
+      «این بار نوبت تو نیست که راه را انتخاب کنی.»`
+  },
+
+  mirror: {
+    title: "آینه خاموش",
+    text: name =>
+      `آینه تصویر اتاق را نشان می‌دهد،
+      اما بازتاب ${name} چند ثانیه دیرتر حرکت می‌کند.
+      بعد، بازتاب سرش را به سمت دری می‌چرخاند
+      که در اتاق واقعی وجود ندارد.`
+  },
+
+  wall: {
+    title: "صدای پشت دیوار",
+    text: name =>
+      `سه ضربه از پشت دیوار شنیده می‌شود.
+      ${name} نزدیک‌تر می‌رود؛
+      صدا درست با قدم‌هایش هماهنگ می‌شود.
+      ناگهان سکوت برقرار می‌شود و پیامی روشن می‌شود:
+      «من صدای تو را هم می‌شنوم.»`
+  }
 };
-p.textContent=name?stories[scenario]:"ابتدا یک نام از لیست قربانی‌ها انتخاب کن.";out.append(mark,p)};
+
+// اجرای سناریو
+$("startStory").addEventListener("click", () => {
+  const name = $("victimSelect").value;
+
+  if (!name) {
+    alert("ابتدا یک پرونده از سیاه‌چال انتخاب کن.");
+    return;
+  }
+
+  const scenario = $("scenarioSelect").value;
+  const story = stories[scenario];
+
+  $("storyTitle").textContent = story.title;
+  $("storyText").textContent = story.text(name);
+
+  $("storyCharacter").textContent =
+    `شخصیت: ${name}`;
+
+  $("storyProp").textContent =
+    `عنصر نمایشی: ${selectedTool}`;
+
+  const number = victims.indexOf(name) + 1;
+
+  $("storyCode").textContent =
+    `FILE / ${String(number).padStart(3, "0")}`;
+
+  $("storyResult").classList.remove("hidden");
+
+  $("storyResult").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+});
+
+// بستن پرونده داستان
+$("closeStory").addEventListener("click", () => {
+  $("storyResult").classList.add("hidden");
+});
+
 render();
-})();
