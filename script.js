@@ -1,44 +1,30 @@
-const rooms = {
-  throne:{n:"اتاق شماره ۰۱",t:"عرش راشین",p:"در مرکز عمارت، تختی از سنگ سیاه قرار دارد. اینجا محل تصمیم‌گیری راشین و جایی است که رازهای قلمرو نگهداری می‌شوند.",extra:"روی دیوار نوشته شده: «هیچ‌کس این قلمرو را بهتر از صاحبش نمی‌شناسد.»"},
-  dungeon:{n:"اتاق شماره ۰۲",t:"سیاه‌چال سایه‌ها",p:"راهرویی پیچ‌درپیچ با درهای قفل‌شده، صدای قدم‌های دور و معماهایی که فقط با دقت حل می‌شوند. هر در بخشی از گذشته‌ی عمارت را آشکار می‌کند.",extra:"معمای در: چیزی که هرچه بیشتر از آن برداری، بزرگ‌تر می‌شود چیست؟ پاسخ را در ذهن خودت پیدا کن."},
-  chamber:{n:"اتاق شماره ۰۳",t:"اتاق کابوس",p:"برای این اتاق می‌توانی نام یک شخصیت داستانی وارد کنی و یک پرونده‌ی وحشت خیالی بسازی. نام‌ها فقط در همین مرورگر پردازش می‌شوند و جایی ارسال نمی‌شوند.",form:true},
-  lab:{n:"اتاق شماره ۰۴",t:"آزمایشگاه ممنوعه",p:"شیشه‌های مات، یادداشت‌های رمزگذاری‌شده و پدیده‌هایی که هنوز توضیحی برایشان پیدا نشده است. اینجا همه‌چیز در مرز علم و افسانه قرار دارد.",extra:"پرونده‌ی باز: آزمایش شماره ۱۳ — صدایی که از هیچ دستگاهی پخش نمی‌شود."},
-  mirror:{n:"اتاق شماره ۰۵",t:"اتاق آینه‌ها",p:"آینه‌ها تصویر تو را نشان نمی‌دهند؛ هرکدام خاطره‌ای متفاوت از عمارت را منعکس می‌کنند.",extra:"پیام آینه: «گاهی ترسناک‌ترین راز، همان چیزی است که از دیدنش فرار می‌کنی.»"},
-  archive:{n:"اتاق شماره ۰۶",t:"دفتر پرونده‌ها",p:"اینجا پرونده‌ی شخصیت‌های خیالی و پایان‌های انتخاب‌شده نگهداری می‌شود. هیچ اطلاعاتی از افراد واقعی جمع‌آوری یا منتشر نمی‌شود.",extra:"بایگانی فعلاً خالی است. یک داستان در اتاق کابوس بساز تا پرونده‌ی خیالی‌اش را ببینی."}
+(() => {
+const KEY="rashin_fictional_victims_v2", $=id=>document.getElementById(id);
+const fa=n=>String(n).replace(/\\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[+d]);
+let names=[];try{const x=JSON.parse(localStorage.getItem(KEY)||"[]");if(Array.isArray(x))names=x.filter(v=>typeof v==="string").slice(0,100)}catch(e){}
+function render(){
+ const list=$("victimList");list.replaceChildren();$("count").textContent=fa(names.length)+" پرونده";
+ if(!names.length){const e=document.createElement("div");e.className="empty";e.textContent="هنوز پرونده‌ای ثبت نشده است.";list.append(e)}
+ names.forEach((name,i)=>{const row=document.createElement("div");row.className="victim";const text=document.createElement("span");text.textContent=name;const acts=document.createElement("div");acts.className="actions";
+ const choose=document.createElement("button");choose.textContent="انتخاب در اتاق";choose.onclick=()=>{open("chamber");$("targetSelect").value=name};
+ const del=document.createElement("button");del.className="delete";del.textContent="حذف";del.onclick=()=>{names.splice(i,1);save()};
+ acts.append(choose,del);row.append(text,acts);list.append(row)});
+ const sel=$("targetSelect"),old=sel.value;sel.replaceChildren();const ph=document.createElement("option");ph.value="";ph.textContent=names.length?"یک نام را انتخاب کن":"ابتدا یک نام در سیاه‌چال ثبت کن";sel.append(ph);
+ names.forEach(n=>{const o=document.createElement("option");o.value=n;o.textContent=n;sel.append(o)});if(names.includes(old))sel.value=old;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(names))}catch(e){alert("ذخیره‌سازی مرورگر در دسترس نیست.")}render()}
+function open(id){$("doors").hidden=true;$("dungeon").hidden=id!=="dungeon";$("chamber").hidden=id!=="chamber";$(id).scrollIntoView({behavior:"smooth"})}
+document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>open(b.dataset.open));
+document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>{$("dungeon").hidden=true;$("chamber").hidden=true;$("doors").hidden=false;$("doors").scrollIntoView({behavior:"smooth"})});
+$("addVictim").onclick=()=>{const input=$("victimName"),n=input.value.trim();if(!n){input.focus();return}if(names.some(x=>x.toLowerCase()===n.toLowerCase())){alert("این نام قبلاً ثبت شده است.");return}if(names.length>=100){alert("فهرست به حداکثر ۱۰۰ پرونده رسیده است.");return}names.push(n);input.value="";save();input.focus()};
+$("victimName").onkeydown=e=>{if(e.key==="Enter")$("addVictim").click()};
+$("startStory").onclick=()=>{const name=$("targetSelect").value,scenario=$("scenarioSelect").value,out=$("storyOutput");out.replaceChildren();const mark=document.createElement("strong"),p=document.createElement("p");mark.textContent="R";
+const stories={
+"راهروی بی‌پایان":`پرونده‌ی «${name}» آغاز شد. در راهروی بی‌پایان، چراغ‌ها یکی‌یکی روشن می‌شوند؛ اما سایه‌ی پشت سر هرگز کوتاه‌تر نمی‌شود. روی دیوار، دری با نشان راشین پدیدار شده است. برای ادامه باید رمز روی قاب را پیدا کنی.`,
+"اتاق قفل‌شده":`«${name}» وارد اتاق قفل‌شده شد. صدای ساعت از پشت دیوار می‌آید، درحالی‌که هیچ ساعتی در اتاق نیست. یادداشتی روی میز می‌گوید: «کلید همیشه نزدیک‌ترین چیز به حقیقت است.»`,
+"آینه‌ی خاموش":`در پرونده‌ی «${name}»، آینه‌ی خاموش تصویری متفاوت نشان می‌دهد. انعکاس پیش از حرکت، سرش را برمی‌گرداند و به گوشه‌ای تاریک اشاره می‌کند. آنجا نشانی از راز بعدی عمارت است.`,
+"صدای پشت دیوار":`«${name}» سه ضربه از پشت دیوار می‌شنود. هر بار که پاسخ می‌دهد، صدا از نقطه‌ای دورتر برمی‌گردد. ناگهان زمزمه‌ای نام راشین را تکرار می‌کند و راه مخفی نمایان می‌شود.`
 };
-const detail=document.getElementById('detail');
-const roomsSection=document.getElementById('rooms');
-document.querySelectorAll('.room-card').forEach(btn=>btn.addEventListener('click',()=>{
-  const r=rooms[btn.dataset.room];
-  document.getElementById('detailKicker').textContent=r.n;
-  document.getElementById('detailTitle').textContent=r.t;
-  document.getElementById('detailText').textContent=r.p;
-  const extra=document.getElementById('detailExtra');
-  extra.innerHTML='';
-  if(r.form){
-    const form=document.createElement('div'); form.className='name-form';
-    form.innerHTML='<label for="charName">نام شخصیت خیالی را وارد کن</label><input id="charName" maxlength="35" placeholder="مثلاً: سایه‌ی سرگردان"><label for="scenario">نوع کابوس</label><select id="scenario"><option value="عمارت بی‌انتها">عمارت بی‌انتها</option><option value="راهروی آینه‌ها">راهروی آینه‌ها</option><option value="شهر خاموش">شهر خاموش</option><option value="راز اتاق سیزدهم">راز اتاق سیزدهم</option></select><button id="makeStory">ساخت پرونده‌ی داستانی</button><div id="storyResult"></div><p class="muted">این ابزار فقط برای شخصیت‌های خیالی و داستان‌های غیرگرافیکی است؛ نام و اطلاعات واردشده ذخیره یا ارسال نمی‌شوند.</p>';
-    extra.appendChild(form);
-    form.querySelector('#makeStory').addEventListener('click',()=>{
-      const name=form.querySelector('#charName').value.trim();
-      const scenario=form.querySelector('#scenario').value;
-      const out=form.querySelector('#storyResult');
-      if(!name){out.textContent='اول نام یک شخصیت خیالی را وارد کن.';return;}
-      const endings=[
-        `پرونده‌ی «${name}» در ${scenario} آغاز شد. چراغ‌ها یکی‌یکی خاموش شدند و روی دیوار، نشانی از یک در مخفی پدیدار شد. ${name} باید تصمیم بگیرد: دنبال صدا برود یا راز نوشته‌شده روی دیوار را حل کند؟`,
-        `نام «${name}» در دفتر قدیمی عمارت پیدا شد. در ${scenario} ساعت‌ها از حرکت ایستاده‌اند. تنها راه خروج، پیدا کردن سه نشانه‌ی پنهان است؛ اما هیچ‌کدام در جایی که انتظارش را داری نیستند.`,
-        `در ${scenario} صدای آرامی نام «${name}» را صدا زد. پشت آینه، راهرویی تازه ظاهر شده است. یک انتخاب باقی مانده: حقیقت را دنبال کند یا برای همیشه در افسانه‌ی عمارت ناپدید شود؟`
-      ];
-      out.className='result';out.textContent=endings[Math.floor(Math.random()*endings.length)];
-    });
-  } else {
-    const box=document.createElement('div');box.className='result';box.textContent=r.extra;extra.appendChild(box);
-  }
-  detail.hidden=false;roomsSection.hidden=true;detail.scrollIntoView({behavior:'smooth'});
-}));
-document.getElementById('backBtn').addEventListener('click',()=>{detail.hidden=true;roomsSection.hidden=false;roomsSection.scrollIntoView({behavior:'smooth'});});
-document.getElementById('soundBtn').addEventListener('click',()=>{
-  const b=document.getElementById('soundBtn');const span=b.querySelector('span');
-  span.textContent=span.textContent.includes('خاموش')?'صدا: روشن‌نما':'صدا: خاموش';
-  if(span.textContent.includes('روشن‌نما')) alert('برای این نسخه موسیقی خودکار فعال نشده است. می‌توانی بعداً فایل صوتی دلخواهت را اضافه کنی.');
-});
+p.textContent=name?stories[scenario]:"ابتدا یک نام از لیست قربانی‌ها انتخاب کن.";out.append(mark,p)};
+render();
+})();

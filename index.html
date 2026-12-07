@@ -1,95 +1,20 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090707">
-  <title>قلمرو راشین | دنیای تاریک من</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <div class="grain"></div>
-  <header class="topbar">
-    <a class="brand" href="#home">R<span>·</span></a>
-    <span class="top-label">قلمرو اختصاصی راشین</span>
-    <button class="sound-btn" id="soundBtn" aria-label="روشن یا خاموش کردن صدا">♫ <span>صدا: خاموش</span></button>
-  </header>
-
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-shade"></div>
-      <div class="hero-content">
-        <p class="eyebrow">یک جهان پنهان · یک فرمانروا</p>
-        <h1>به دنیای خودت<br><em>خوش اومدی، راشین</em></h1>
-        <p class="intro">اینجا مرز میان افسانه و کابوس باریک است؛ هر دری را که انتخاب کنی، داستان تازه‌ای آغاز می‌شود.</p>
-        <a class="primary-btn" href="#rooms">ورود به عمارت <span>←</span></a>
-      </div>
-      <div class="hero-mark">RASHIN<br><small>THE DARK DOMAIN</small></div>
-      <div class="scroll-note">برای کشف قلمرو پایین برو</div>
-    </section>
-
-    <section class="story section">
-      <div class="section-kicker">پرونده شماره ۰۰۱</div>
-      <h2>افسانه‌ی <span>راشین</span></h2>
-      <div class="story-grid">
-        <div class="story-symbol">R</div>
-        <div>
-          <p>می‌گویند این عمارت در هیچ نقشه‌ای ثبت نشده است. پنجره‌هایش رو به آسمانی بی‌ستاره باز می‌شوند و راهروهایش خاطراتی را نگه می‌دارند که هیچ‌کس به یاد نمی‌آورد.</p>
-          <p>راشین، فرمانروای این قلمرو خیالی، برای هر اتاق رازی ساخته است. اینجا تو مسیر داستان را انتخاب می‌کنی؛ اما هر انتخاب، چیزی از تاریکی این عمارت را آشکار می‌کند.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="rooms section" id="rooms">
-      <div class="section-kicker">درهای عمارت</div>
-      <h2>کدام در را <span>باز می‌کنی؟</span></h2>
-      <p class="section-desc">این دنیای خودته، راشین. هرکدوم از اتاق‌ها رو دوست داشتی باز کن.</p>
-      <div class="room-grid">
-        <button class="room-card" data-room="throne">
-          <span class="room-number">01</span><span class="room-icon">♜</span>
-          <strong>عرش راشین</strong><small>اتاق فرمانروایی و رازهای صاحب عمارت</small><b>ورود به اتاق ←</b>
-        </button>
-        <button class="room-card" data-room="dungeon">
-          <span class="room-number">02</span><span class="room-icon">⌑</span>
-          <strong>سیاه‌چال سایه‌ها</strong><small>راهروهای فراموش‌شده و معماهای تاریک</small><b>ورود به اتاق ←</b>
-        </button>
-        <button class="room-card" data-room="chamber">
-          <span class="room-number">03</span><span class="room-icon">✣</span>
-          <strong>اتاق کابوس</strong><small>ساخت یک پرونده‌ی داستانی با نام دلخواه</small><b>ورود به اتاق ←</b>
-        </button>
-        <button class="room-card" data-room="lab">
-          <span class="room-number">04</span><span class="room-icon">⚗</span>
-          <strong>آزمایشگاه ممنوعه</strong><small>پدیده‌های فراطبیعی و آزمایش‌های خیالی</small><b>ورود به اتاق ←</b>
-        </button>
-        <button class="room-card" data-room="mirror">
-          <span class="room-number">05</span><span class="room-icon">◈</span>
-          <strong>اتاق آینه‌ها</strong><small>پیام‌های پنهان و انعکاس‌های عجیب</small><b>ورود به اتاق ←</b>
-        </button>
-        <button class="room-card" data-room="archive">
-          <span class="room-number">06</span><span class="room-icon">▤</span>
-          <strong>دفتر پرونده‌ها</strong><small>بایگانی شخصیت‌ها و پایان داستان‌ها</small><b>ورود به اتاق ←</b>
-        </button>
-      </div>
-    </section>
-
-    <section class="room-detail section" id="detail" hidden>
-      <button class="back-btn" id="backBtn">→ بازگشت به اتاق‌ها</button>
-      <div class="section-kicker" id="detailKicker">اتاق شماره ۰۱</div>
-      <h2 id="detailTitle">عرش راشین</h2>
-      <p id="detailText"></p>
-      <div id="detailExtra"></div>
-    </section>
-
-    <section class="quote-section">
-      <p>«در این قلمرو، هر در یک راز است و هر راز، بخشی از داستان تو.»</p>
-      <span>— راشین</span>
-    </section>
-  </main>
-
-  <footer><span>قلمرو راشین</span><span>یک جهان خیالی، ساخته‌شده برای راشین</span></footer>
-  <script src="script.js"></script>
-</body>
-</html>
+<html lang="fa" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080707"><title>قلمرو راشین</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="noise"></div><header><a class="logo" href="#">R<span>.</span></a><span>قلمرو راشین / دنیای تاریک من</span><span class="status">پرونده‌ی محرمانه</span></header>
+<main>
+<section class="hero" id="home"><div class="hero-copy"><small>قلمرویی بیرون از زمان</small><h1>به دنیای خودت<br><em>خوش اومدی، راشین</em></h1><p>این عمارت در سکوت نفس می‌کشد. دو در پیش روی توست؛ هرکدام را باز کنی، داستانی تازه آغاز می‌شود.</p><a class="cta" href="#doors">ورود به عمارت　←</a></div><div class="watermark">RASHIN<br><small>THE DARK DOMAIN</small></div></section>
+<section class="doors section" id="doors"><small>دو در · یک قلمرو</small><h2>کجا می‌خوای <em>بری؟</em></h2><p class="muted">این دنیای خودته، راشین. هرکدوم از اتاق‌ها رو دوست داشتی باز کن.</p>
+<div class="door-grid"><button class="door dungeon" data-open="dungeon"><span>01 / THE DUNGEON</span><b>سیاه‌چال</b><small>ثبت و مدیریت پرونده‌های داستانی</small><i>باز کردن در ←</i></button>
+<button class="door chamber" data-open="chamber"><span>02 / THE CHAMBER</span><b>اتاق شکنجه</b><small>ورود به سناریوهای وحشت خیالی</small><i>باز کردن در ←</i></button></div></section>
+<section class="workspace" id="dungeon" hidden><button class="back" data-back>→ بازگشت به عمارت</button><small>بخش اول · بایگانی عمارت</small><h2>سیاه‌چال <em>سایه‌ها</em></h2><p class="muted">نام شخصیت‌های خیالی را ثبت کن و فهرست پرونده‌ها را مدیریت کن.</p>
+<div class="panel"><label for="victimName">اسم قربانی رو بگو</label><div class="add"><input id="victimName" maxlength="40" placeholder="اسم قربانی را وارد کن"><button id="addVictim">ثبت قربانی</button></div>
+<div class="list-head"><b>لیست قربانی‌ها</b><span id="count">۰ پرونده</span></div><div id="victimList"></div><p class="hint">نام‌ها فقط در مرورگر همین دستگاه ذخیره می‌شوند. فقط از نام شخصیت‌های خیالی استفاده کن.</p></div></section>
+<section class="workspace" id="chamber" hidden><button class="back" data-back>→ بازگشت به عمارت</button><small>بخش دوم · روایت تعاملی</small><h2>اتاق <em>شکنجه</em></h2><p class="muted">یک شخصیت خیالی را انتخاب کن و وارد فضای یک داستان ترسناک شو.</p>
+<div class="panel"><label for="targetSelect">انتخاب از لیست قربانی‌ها</label><select id="targetSelect"><option value="">ابتدا یک نام در سیاه‌چال ثبت کن</option></select>
+<label class="second" for="scenarioSelect">انتخاب سناریوی وحشت</label><select id="scenarioSelect"><option>راهروی بی‌پایان</option><option>اتاق قفل‌شده</option><option>آینه‌ی خاموش</option><option>صدای پشت دیوار</option></select>
+<button id="startStory" class="wide">شروع داستان</button><div id="storyOutput" class="story"><strong>R</strong><p>پرونده‌ای انتخاب نشده است.</p></div><p class="hint">این بخش داستانی خیالی و غیرگرافیکی است؛ صحنه‌ی آسیب جسمی نمایش داده نمی‌شود.</p></div></section>
+</main><footer><span>قلمرو راشین</span><span>یک جهان داستانی و خصوصی</span></footer><script src="script.js"></script></body></html>
